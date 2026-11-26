@@ -82,7 +82,7 @@ lo que decimos de ellos. Así que van dos comprobaciones más al lado:
   tercera parte que acelerar.
 
 Hay más, con la evidencia al lado, en
-[la página de hallazgos](https://antxiko.github.io/AntarcticAdventure-disassembly/es/HALLAZGOS.html).
+[la página de hallazgos](https://antxiko.github.io/AntarcticAdventure-disassembly/es/CURIOSIDADES.html).
 
 De este cartucho hay tres compilaciones distintas, y **aquí se desensamblan las
 tres**, cada una en su carpeta: `src/jap1/`, `src/jap2/` y `src/eu/`. Las tres
@@ -96,7 +96,7 @@ hasta cómo le hablan al chip gráfico— está en
 El listado está completo y no hay un byte sin explicar, pero todavía no se ha
 medido nada en un emulador: lo que se lee explica lo que el programa hace, no
 lo que el jugador ve. Una cosa depende de eso, y están con las demás en
-[la página de preguntas abiertas](https://antxiko.github.io/AntarcticAdventure-disassembly/es/PREGUNTAS-ABIERTAS.html).
+[la página de preguntas abiertas](https://antxiko.github.io/AntarcticAdventure-disassembly/es/CURIOSIDADES.html).
 
 ## Para empezar
 
@@ -119,7 +119,7 @@ make graficos # descomprime los dibujos y los saca a PNG
 ```
 
 Las instrucciones completas están en
-[Empezar](https://antxiko.github.io/AntarcticAdventure-disassembly/es/EMPEZAR.html).
+[Empezar](https://antxiko.github.io/AntarcticAdventure-disassembly/es/POR-DENTRO.html).
 
 ## Licencia y atribución
 

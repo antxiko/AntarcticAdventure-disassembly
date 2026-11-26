@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The music — Antarctic Adventure (1984)</title>
+<title>{{ page.title }} — Antarctic Adventure (1984)</title>
 <style>
 :root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
   --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
@@ -20,7 +20,7 @@ a{color:var(--cyan)}
 img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
 header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
   padding:4rem 0 2rem;text-align:center}
-header.top img{width:min(100%,640px)}
+header.top img{width:min(100%,642px)}
 .claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
 .claim b{color:var(--tinta);font-weight:400}
 .ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
@@ -82,26 +82,6 @@ footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
 .galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
 audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
 </style>
-<div class="w"><nav class="top"><a href="index.html">Home</a><a href="GETTING-STARTED.html">Start</a><a href="THE-GAME.html">The game</a><a href="THE-CARTRIDGE.html">The cartridge</a><a href="THE-CODE.html">The code</a><a href="THE-MUSIC.html" style=color:var(--tinta)>The music</a><a href="FINDINGS.html">Findings</a><a href="THE-VERSIONS.html">The versions</a><a href="OPEN-QUESTIONS.html">Open questions</a><a href="es/LA-MUSICA.html" style="margin-left:auto;color:var(--oro)">Castellano</a></nav>
-<h1 id="the-music">The music</h1>
-<p>Everything you hear here comes from running the cartridge&#x27;s own sound engine (<code>ATIENDE_SONIDO</code>, 0x7A30, and <code>PIDE_SONIDO</code>, 0x79C9, which hands it the channels; the interrupt calls it at 0x406B. This is the second Japanese version, the one documented on this site) on an emulated Z80, frame by frame at 60 per second, just as the game calls it. What the engine writes to the PSG is turned into sound with an AY-3-8910 (<code>tools/musica.py</code>). Each MP3 is the whole piece up to where it starts again, plus 8 seconds of the repeat fading out; those that do not repeat end where the engine ends.</p>
-<h2 id="checked-against-openmsx">Checked against openMSX</h2>
-<p>The PSG writes have been compared frame by frame with those of openMSX (C-BIOS MSX1 japonés). In every frame the PSG ends up the same:</p>
-<ul><li>the stage-start tune (0x8A): its first 950 frames in a row and nine more stretches, up to where the game asks for it again;</li><li>the arrival at the base (0x8F), whole, 302 frames.</li></ul>
-<p>The timbre is not checked: it is a textbook AY-3-8910, not a recording of the emulator. The probes are <code>tools/omsx_psg.tcl</code> and <code>tools/coteja_psg.py</code>.</p>
-<h2 id="how-a-piece-is-asked-for">How a piece is asked for</h2>
-<p><code>PIDE_SONIDO</code> takes the number in A. Below 0x8A it is an effect and uses a single channel; 0x8A and 0x8B use two channels and from 0x8C up all three. Each channel has ten bytes at 0xE010, 0xE01A and 0xE024. The engine never writes the PSG mixer (register 7): start-up leaves it set, and here it starts from that same value, 0xB8. Asking for the same number again restarts the piece, which is why the 0x8A check is done in stretches.</p>
-<h2 id="the-tunes">The tunes</h2>
-<p><b>The start of every stage</b> (0x8A)</p>
-<p>Asked for by <code>ESTADO_10_ENTRA</code>, in the game only (not in the demo); lasts 51.2 s and starts again at second 0.0.</p>
-<audio controls preload="none" src="audio/musica_8A.mp3?v=7839190e"></audio>
-<p><b>Time out</b> (0x8C)</p>
-<p>Asked for by <code>ESTADO_12_TIME_OUT</code>; lasts 5.4 s.</p>
-<audio controls preload="none" src="audio/musica_8C.mp3?v=bb0bf293"></audio>
-<p><b>Arriving at the base</b> (0x8F)</p>
-<p>Asked for by <code>META_3_LLEGA</code>; lasts 5.0 s.</p>
-<audio controls preload="none" src="audio/musica_8F.mp3?v=b5d821f7"></audio>
-<p><b>The title screen</b> (0x92)</p>
-<p>Asked for by <code>MENU_0_PINTA</code>; lasts 5.4 s.</p>
-<audio controls preload="none" src="audio/musica_92.mp3?v=80316205"></audio>
-<footer><p><em>Antarctic Adventure</em> was published by Konami in 1984, reference RC-701. The cartridge credits nobody by name: the only signature in it, on the title screen, is <b>&copy;KONAMI 1984</b>. All rights in the game remain with their holders. This is preservation, study and documentation work.</p></footer></div>
+<div class="w"><nav class="top"><a href="index.html"{% if page.name == "index.md" %} style=color:var(--tinta){% endif %}>Portada</a><span style="opacity:.35">|</span><a href="EL-JUEGO.html"{% if page.name == "EL-JUEGO.md" %} style=color:var(--tinta){% endif %}>El juego</a><a href="LA-MUSICA.html"{% if page.name == "LA-MUSICA.md" %} style=color:var(--tinta){% endif %}>La m&#250;sica</a><span style="opacity:.35">|</span><a href="CURIOSIDADES.html"{% if page.name == "CURIOSIDADES.md" %} style=color:var(--tinta){% endif %}>Curiosidades</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html"{% if page.name == "POR-DENTRO.md" %} style=color:var(--tinta){% endif %}>Por dentro</a><a href="LAS-VERSIONES.html"{% if page.name == "LAS-VERSIONES.md" %} style=color:var(--tinta){% endif %}>Las versiones</a><a href="../{% case page.name %}{% when "EL-JUEGO.md" %}THE-GAME.html{% when "LA-MUSICA.md" %}THE-MUSIC.html{% when "CURIOSIDADES.md" %}CURIOSITIES.html{% when "POR-DENTRO.md" %}UNDER-THE-HOOD.html{% when "LAS-VERSIONES.md" %}THE-VERSIONS.html{% else %}index.html{% endcase %}" style="margin-left:auto;color:var(--oro)">English</a></nav>
+{{ content }}
+<footer><p><em>Antarctic Adventure</em> lo publicó Konami en 1984 con la referencia RC-701. El cartucho no acredita a nadie por su nombre: lo único que firma, en la pantalla de presentación, es <b>&copy;KONAMI 1984</b>. Todos los derechos sobre el juego siguen siendo de sus titulares. Este trabajo es de preservación, estudio y documentación.</p></footer></div>

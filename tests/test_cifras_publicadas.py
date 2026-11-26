@@ -16,7 +16,7 @@ import unittest
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASM = os.path.join(RAIZ, "src", "jap2", "antarctic.asm")
 NOTES = os.path.join(RAIZ, "src", "jap2", "antarctic.notes")
-MAKEWEB = os.path.join(RAIZ, "tools", "make_web.py")
+MAKEWEB = os.path.join(RAIZ, "tools", "contenido_web.py")
 
 TOTAL = 16384
 
@@ -87,21 +87,21 @@ class TestCifras(unittest.TestCase):
 
     def test_las_dos_paginas_de_empezar_dicen_las_mismas_etiquetas(self):
         n = cuenta_etiquetas()
-        for pagina in ("docs/es/EMPEZAR.md", "docs/GETTING-STARTED.md"):
+        for pagina in ("docs/es/POR-DENTRO.md", "docs/UNDER-THE-HOOD.md"):
             texto = lee(os.path.join(RAIZ, pagina))
             self.assertIn(str(n), texto,
                           "%s no publica las %d etiquetas" % (pagina, n))
 
     def test_los_comentarios_publicados_son_los_que_hay(self):
         n = cuenta_directiva("C")
-        for pagina in ("docs/es/EMPEZAR.md", "docs/GETTING-STARTED.md",
+        for pagina in ("docs/es/POR-DENTRO.md", "docs/UNDER-THE-HOOD.md",
                        "README.md", "README.es.md"):
             self.assertIn(str(n), lee(os.path.join(RAIZ, pagina)),
                           "%s no publica los %d comentarios" % (pagina, n))
 
     def test_los_rangos_publicados_son_los_que_hay(self):
         n = cuenta_directiva("D")
-        for pagina in ("docs/es/EMPEZAR.md", "docs/GETTING-STARTED.md",
+        for pagina in ("docs/es/POR-DENTRO.md", "docs/UNDER-THE-HOOD.md",
                        "README.md", "README.es.md"):
             self.assertIn(str(n), lee(os.path.join(RAIZ, pagina)),
                           "%s no publica los %d rangos" % (pagina, n))
@@ -118,7 +118,7 @@ class TestCifras(unittest.TestCase):
     def test_el_sha_del_cartucho_es_el_mismo_por_todas_partes(self):
         """El de la version documentada, alli donde se habla de ella."""
         for fichero in ("Makefile", "README.md", "README.es.md",
-                        "docs/es/EMPEZAR.md", "docs/GETTING-STARTED.md"):
+                        "docs/es/POR-DENTRO.md", "docs/UNDER-THE-HOOD.md"):
             self.assertIn(self.SHA["jap2"], lee(os.path.join(RAIZ, fichero)),
                           "%s no lleva el sha256 del cartucho" % fichero)
 

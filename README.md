@@ -81,7 +81,7 @@ what we say about them does. So two more checks run alongside:
   takes a third of the time accelerating does.
 
 There's more, with the evidence, on
-[the findings page](https://antxiko.github.io/AntarcticAdventure-disassembly/FINDINGS.html).
+[the findings page](https://antxiko.github.io/AntarcticAdventure-disassembly/CURIOSITIES.html).
 
 There are three different builds of this cartridge, and **all three are taken
 apart here**, each in its own folder: `src/jap1/`, `src/jap2/` and `src/eu/`.
@@ -96,7 +96,7 @@ The listing is complete and every byte is accounted for, but nothing has been
 measured in an emulator yet: what's read explains what the program does, not
 what the player sees. One thing waits on that, and they're listed with the
 rest on
-[the open-questions page](https://antxiko.github.io/AntarcticAdventure-disassembly/OPEN-QUESTIONS.html).
+[the open-questions page](https://antxiko.github.io/AntarcticAdventure-disassembly/CURIOSITIES.html).
 
 ## Getting started
 
@@ -119,7 +119,7 @@ make graficos # decompress the artwork and dump it to PNG
 ```
 
 Full instructions are in
-[Getting started](https://antxiko.github.io/AntarcticAdventure-disassembly/GETTING-STARTED.html).
+[Getting started](https://antxiko.github.io/AntarcticAdventure-disassembly/UNDER-THE-HOOD.html).
 
 ## Licence and attribution
 

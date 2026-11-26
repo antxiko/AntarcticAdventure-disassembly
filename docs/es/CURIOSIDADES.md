@@ -1,10 +1,12 @@
-# Hallazgos
+# Curiosidades
+
+## Hallazgos
 
 Lo que apareció al desmontar el cartucho, con la evidencia al lado. Todo lo de
 esta página se comprueba leyendo el binario; lo que todavía no está cerrado
-está en [Preguntas abiertas](PREGUNTAS-ABIERTAS.html).
+está en [Preguntas abiertas](CURIOSIDADES.html).
 
-## La demo va grabada
+### La demo va grabada
 
 Cuando el juego se queda solo, arranca una partida que juega sola. No hay
 ninguna inteligencia detrás: hay 64 bytes en 0x584A que llevan exactamente los
@@ -19,7 +21,7 @@ Y encaja hasta en la duración. La demo dura 0x073C pasos, que a un byte cada
 32 son 58 bytes de los 64 que hay. La tira acaba exactamente donde empieza la
 primera instrucción de la rutina siguiente.
 
-## La marca oculta de Konami separa las compilaciones
+### La marca oculta de Konami separa las compilaciones
 
 Konami escondió al final de muchos de sus cartuchos el número de catálogo y el título en katakana; lo descubrió **Manuel Pazos** ([@ManuelPazosMSX](https://twitter.com/ManuelPazosMSX)). Aquí no la llevan todas:
 
@@ -33,7 +35,7 @@ En la segunda japonesa el cartucho acaba en `14 01 AA`: veinte bytes de título,
 
 La cuarta compilación que circula, la que solo se distingue de la segunda japonesa en dos bytes (ver [las versiones](LAS-VERSIONES.html)), también la lleva.
 
-## Lo primero que hace el cartucho es escribir encima de la BIOS
+### Lo primero que hace el cartucho es escribir encima de la BIOS
 
 Entre inicializar la máquina y arrancar el juego hay estas cuatro
 instrucciones:
@@ -58,7 +60,7 @@ destino de este `ldir`, que en vez de 0x0000 pasa a ser `DESPACHA`, la tabla de
 salto de la que no se vuelve. Es un **guardián contra correr el cartucho desde
 RAM**, y está contado en [las versiones](LAS-VERSIONES.html).
 
-## Hay una base a la que no se llega nunca
+### Hay una base a la que no se llega nunca
 
 El cartucho lleva ocho nombres de base y el recorrido tiene diez paradas. Siete
 de esos nombres cubren las diez —Estados Unidos sale tres veces y Australia
@@ -75,7 +77,7 @@ basta:
 Las otras siete sí aparecen apuntadas, así que el control funciona y el cero de
 NEW ZEALAND significa algo.
 
-## La foca sale del agujero en ocho pasos
+### La foca sale del agujero en ocho pasos
 
 De tres de los siete obstáculos —los agujeros— sale una foca (y también el pez,
 en el paso siete), y está entera en el cartucho: ocho fotogramas, uno por cada
@@ -100,7 +102,7 @@ otros tres en rojo oscuro. Como en un MSX el sprite de número más bajo va
 delante, el negro queda encima y lo que se ve es una foca marrón con la cara
 oscura.
 
-## Las nubes se acercan y te pasan por encima
+### Las nubes se acercan y te pasan por encima
 
 Hay cuatro nubes en el cielo, y no son un dibujo del decorado: son cuatro
 sprites que el juego gobierna aparte. Asoman por sitios fijos, suben por la
@@ -114,7 +116,7 @@ se apaga y vuelve a salir por abajo.
 
 Y solo salen si hay partida de verdad. En la demo, el cielo está vacío.
 
-## Las patas amarillas no son un dibujo nuevo
+### Las patas amarillas no son un dibujo nuevo
 
 Cuando el pingüino se cae por un agujero y chapotea ahí dentro, se le ven dos
 patas amarillas moviéndose. No hay ningún sprite nuevo para eso: es **el mismo
@@ -130,7 +132,7 @@ hace con la sombra aquí, con la foca —cuya cara oscura es un segundo sprite
 negro por encima del cuerpo rojo— y con las banderas, que salen las diez del
 mismo par de sprites cambiándoles los dos colores.
 
-## Y un sprite amarillo que no se ve nunca
+### Y un sprite amarillo que no se ve nunca
 
 En la lista de atributos hay una entrada montada del todo —la número 14, con su
 dibujo y su color amarillo puesto— que jugando no aparece jamás. Y el dibujo no
@@ -152,7 +154,7 @@ bytes de posición** en una copia del cartucho, sin tocarle ni el dibujo ni el
 color, sale al cielo y se ve perfectamente: un sol amarillo de puntas sobre el
 azul.
 
-## El alfabeto no tiene F
+### El alfabeto no tiene F
 
 La tipografía va colocada de forma que el número de casilla es su ASCII menos
 0x20, así que la A es la 0x21, la B la 0x22 y así. Con esa cuenta, la F
@@ -163,7 +165,7 @@ la única palabra de todo el juego que necesita una F —**FRANCE**, la primera
 base del recorrido— se la lleva puesta: su cadena no usa la 0x26 sino la 0xC9,
 que es una F suelta guardada aparte, lejos del alfabeto.
 
-## La mitad de hablar con la pantalla viene sin estrenar
+### La mitad de hablar con la pantalla viene sin estrenar
 
 Las rutinas que tratan con el chip gráfico van por parejas: una para escribir y
 su gemela exacta para leer. Las dos de escribir se usan a todas horas, diez y
@@ -175,7 +177,7 @@ dirección de una de ellas **no aparece ni una sola vez en los 16 KB**, y la
 
 Este juego no lee la pantalla nunca. Solo escribe.
 
-## Queda el rastro de un modo de dos jugadores
+### Queda el rastro de un modo de dos jugadores
 
 Hay una rutina que escribe una cadena y detrás un `1` o un `2`, sacado del bit
 7 de la palabra de banderas. Nadie la llama —su dirección no aparece en el
@@ -185,7 +187,7 @@ que se escriben ahí son 0x40 y 0x50.
 A juego con eso, el rótulo del marcador dice **1P** fijo, escrito en la cadena
 de los rótulos como una constante más.
 
-## Las tablas se delatan solas
+### Las tablas se delatan solas
 
 Saber dónde acaba una tabla suele ser lo peor de un desensamblado, porque el
 tamaño no está escrito en ninguna parte y equivocarse no da ningún error.
@@ -202,7 +204,7 @@ vale cero y así se evitan un `dec a`. El byte cero de una de ellas es el últim
 byte de un `jp`; el de otra, un `ret` suelto que hace de dato sin dejar de ser
 un `ret`.
 
-## Los siete obstáculos embaldosan su zona sin dejar un byte
+### Los siete obstáculos embaldosan su zona sin dejar un byte
 
 Entre 0x6BE9 y 0x7241 hay 92 trozos de dibujo, y la única pista de para qué son
 es que los siete punteros de la tabla de obstáculos caen ahí dentro.
@@ -224,7 +226,7 @@ es un error de lectura, es que el primer paso de un obstáculo no dibuja nada
 porque todavía está detrás del horizonte, y dos de los siete llevan dos pasos
 vacíos.
 
-## Lo que parece un acelerador invertido es un periodo
+### Lo que parece un acelerador invertido es un periodo
 
 La tabla que gobierna la velocidad tiene cuatro destinos, uno por cada
 combinación de arriba y abajo. Sin tocar nada no pasa nada, con las dos a la
@@ -242,7 +244,7 @@ Además no cuestan igual: cada escalón de aceleración tarda doce fotogramas y
 cada uno de frenada solo cuatro, así que el pingüino suelta la carrera tres
 veces más rápido de lo que la coge.
 
-## Las dos tablas de doce que no son lo mismo
+### Las dos tablas de doce que no son lo mismo
 
 Junto al reproductor de sonido hay dos tablas de doce bytes, pegadas la una a
 la otra. La primera es una octava cromática, y se nota: los doce periodos
@@ -253,7 +255,7 @@ da 15,8 semitonos, que no es ninguna escala de nada. Lo que es se ve en el
 código que la usa: el nibble alto de cada nota la indexa para sacar **cuánto
 dura**. Son duraciones, y van de 5 a 100 fotogramas.
 
-## El silencio es un flujo que se acaba en el primer byte
+### El silencio es un flujo que se acaba en el primer byte
 
 De los veinticuatro punteros de sonido, el primero apunta fuera del cartucho.
 No es un error: el sonido cero no se pide nunca, así que esa entrada no se lee
@@ -262,3 +264,67 @@ jamás.
 Y los tres últimos apuntan todos al mismo byte, que es un `0xFF`, o sea el
 final de un flujo. Ese es el silencio, y es lo que pide el arranque para dejar
 el chip callado antes de empezar.
+
+## Preguntas abiertas
+
+Cada byte del cartucho tiene dueño, el listado vuelve a dar el original byte a
+byte y las 394 etiquetas tienen escrito qué hacen. Pero eso no es una lista de
+deberes tachados: esta página cuenta qué significan esas cifras exactamente, y
+qué queda por saber.
+
+### Qué es cada obstáculo
+
+Los siete están completamente descritos por dentro —su dibujo, su cadena de
+quince pasos, sus dos ventanas de choque, qué sonido dan y qué puntos— y de
+tres de ellos se sabe además que son agujeros, porque son exactamente los tres
+de los que sale el pez.
+
+Lo que no está cerrado es cómo se llama cada uno mirándolo. Que los tipos 5 y 6
+se recogen y valen 500 puntos está en el código; si eso es una bandera, una
+mata de hielo o cualquier otra cosa, hace falta verlo. Es una tarde de
+emulador, no una investigación.
+
+### Lo que no se ha medido en el emulador
+
+Todo lo que dice este repositorio sale de leer el binario, y eso tiene un
+límite muy concreto: **lo que se lee explica lo que el programa hace, no lo que
+el jugador ve**. Las imágenes de la web son una comprobación fuerte de que los
+gráficos están donde decimos —si el reparto de la memoria de vídeo estuviera
+mal, saldría ruido en vez de pingüinos—, pero no sustituyen a ver el juego
+correr.
+
+Falta esa pasada: arrancar el cartucho en un emulador, contrastar contra el
+listado lo que se ve, y usarlo para cerrar la pregunta de arriba.
+
+### Lo que sí está cerrado, y por qué se puede afirmar
+
+Para que quede claro qué respalda cada cifra:
+
+- **Reensambla byte a byte.** El listado publicado se ensambla y el sha256 del
+  resultado es el del cartucho. Esto no es una comprobación parcial: si un
+  comentario se hubiera comido un byte, esa línea no saldría.
+- **Ni un byte sin explicar.** Los 16384 se reparten en 5947 de código que el
+  trazador alcanza siguiendo el flujo de verdad, y 10437 dentro de un rango
+  declarado, cada uno con la instrucción que lo lee escrita al lado.
+- **Ninguna zona de datos se lee como código.** Es una comprobación aparte, y
+  hace falta: un desensamblado puede reensamblar perfecto y estar mintiendo, si
+  unos dibujos se están leyendo como instrucciones. Los bytes no cambian, solo
+  cambia lo que decimos de ellos.
+- **Ningún punto de entrada cae dentro de una zona de datos.** Sembrar el
+  trazador con una dirección mal deducida hincha la cobertura sin que salte
+  ninguna alarma, así que hay una regla para exactamente eso.
+
+### Dos avisos para quien siga por aquí
+
+**Los ejes y los órdenes son fáciles de leer al revés, y equivocarse no da
+error.** Un sprite de 16x16 son dos mitades de dieciséis filas, no dieciséis
+filas de dos bytes; leído de la otra manera sale una imagen convincente, pero
+cortada en tiras. Lo mismo pasa con las bases de la memoria de vídeo: leer una
+tabla de colores como si fuera de dibujos da algo que parece un dibujo. La
+única defensa es sacar las bases del propio código y mirar el resultado.
+
+**Y una llamada al descompresor sin `ld hl` delante no empieza de cero**: sigue
+con el puntero que dejó la anterior. Eso vale para el flujo de origen y también
+para el destino en la memoria de vídeo, y significa que el orden en el que se
+ejecutan las llamadas importa. Recorrer el cartucho de arriba abajo llamada por
+llamada no reconstruye lo mismo que ejecutarlo.
